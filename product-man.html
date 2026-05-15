@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f9;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+        }
+
+        header {
+            background-color: #ffffff;
+            padding: 20px;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4f46e5;
+            text-decoration: none;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: #666;
+        }
+
+        .back-link:hover {
+            color: #4f46e5;
+        }
+
+        .sidebar {
+            width: 250px;
+            background-color: #ffffff;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-right: 20px;
+            height: fit-content;
+        }
+
+        .filter-group {
+            margin-bottom: 20px;
+        }
+
+        .filter-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .filter-group select,
+        .filter-group input[type="range"] {
+            width: 100%;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        .price-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background-color: #ffffff;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .products-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .product-card {
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            width: calc(33.333% - 14px);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .product-image-container {
+            height: 200px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .product-image {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        .product-info {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .product-category {
+            font-size: 12px;
+            color: #4f46e5;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .product-title {
+            font-size: 16px;
+            margin-bottom: 10px;
+            flex: 1;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .product-rating {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .btn-reset {
+            width: 100%;
+            padding: 10px;
+            background-color: #ff4d4f;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .btn-reset:hover {
+            background-color: #d9363e;
+        }
+
+        @media (max-width: 900px) {
+            .product-card {
+                width: calc(50% - 10px);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                margin-right: 0;
+                margin-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product-card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="projects.html" class="logo">Product Management</a>
+        <a href="projects.html" class="back-link">Back to Projects</a>
+    </header>
+
+    <div class="container">
+        <aside class="sidebar">
+            <div class="filter-group">
+                <div class="filter-title">Category</div>
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-title">Max Price</div>
+                <input type="range" id="priceFilter" min="0" max="1000" step="10" value="1000">
+                <div class="price-labels">
+                    <span>$0</span>
+                    <span id="priceValue">$1000</span>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-title">Sort By</div>
+                <select id="sortFilter">
+                    <option value="default">Default</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="rating-desc">Rating: High to Low</option>
+                </select>
+            </div>
+            
+            <button id="resetFilters" class="btn-reset">Reset Filters</button>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-bar">
+                <div id="resultCount">Loading products...</div>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let allProducts = [];
+        let filteredProducts = [];
+
+        function init() {
+            fetch('https://fakestoreapi.com/products')
+                .then(function(response) {
+                    return response.json();
+                })
+                .then(function(data) {
+                    allProducts = data;
+                    filteredProducts = data.slice();
+                    
+                    populateCategories();
+                    applyFilters();
+                })
+                .catch(function(error) {
+                    console.error('Error fetching products:', error);
+                    document.getElementById('resultCount').innerHTML = 'Failed to load products.';
+                });
+        }
+
+        function populateCategories() {
+            let categories = [];
+            for(let i = 0; i < allProducts.length; i++) {
+                if(!categories.includes(allProducts[i].category)) {
+                    categories.push(allProducts[i].category);
+                }
+            }
+
+            let categoryFilter = document.getElementById('categoryFilter');
+            for(let j = 0; j < categories.length; j++) {
+                let option = document.createElement('option');
+                option.value = categories[j];
+                option.textContent = categories[j];
+                categoryFilter.appendChild(option);
+            }
+        }
+
+        function renderProducts(products) {
+            let grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+            
+            if (products.length === 0) {
+                grid.innerHTML = '<p>No products found.</p>';
+                document.getElementById('resultCount').textContent = '0 products found';
+                return;
+            }
+
+            document.getElementById('resultCount').textContent = 'Showing ' + products.length + ' products';
+
+            for(let i = 0; i < products.length; i++) {
+                let product = products[i];
+                let card = document.createElement('div');
+                card.className = 'product-card';
+                
+                card.innerHTML = `
+                    <div class="product-image-container">
+                        <img src="${product.image}" alt="${product.title}" class="product-image">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${product.category}</div>
+                        <h3 class="product-title">${product.title}</h3>
+                        <div class="product-meta">
+                            <span class="product-price">$${product.price}</span>
+                            <span class="product-rating">★ ${product.rating.rate}</span>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            }
+        }
+
+        function applyFilters() {
+            let selectedCategory = document.getElementById('categoryFilter').value;
+            let maxPrice = parseFloat(document.getElementById('priceFilter').value);
+            let sortBy = document.getElementById('sortFilter').value;
+
+            filteredProducts = [];
+            for(let i = 0; i < allProducts.length; i++) {
+                let product = allProducts[i];
+                let categoryMatch = false;
+                
+                if (selectedCategory === 'all' || product.category === selectedCategory) {
+                    categoryMatch = true;
+                }
+
+                if (categoryMatch && product.price <= maxPrice) {
+                    filteredProducts.push(product);
+                }
+            }
+
+            if (sortBy === 'price-asc') {
+                filteredProducts.sort(function(a, b) { return a.price - b.price; });
+            } else if (sortBy === 'price-desc') {
+                filteredProducts.sort(function(a, b) { return b.price - a.price; });
+            } else if (sortBy === 'rating-desc') {
+                filteredProducts.sort(function(a, b) { return b.rating.rate - a.rating.rate; });
+            }
+
+            renderProducts(filteredProducts);
+        }
+
+        document.getElementById('categoryFilter').addEventListener('change', applyFilters);
+        
+        document.getElementById('priceFilter').addEventListener('input', function(e) {
+            document.getElementById('priceValue').textContent = '$' + e.target.value;
+            applyFilters();
+        });
+
+        document.getElementById('sortFilter').addEventListener('change', applyFilters);
+        
+        document.getElementById('resetFilters').addEventListener('click', function() {
+            document.getElementById('categoryFilter').value = 'all';
+            document.getElementById('priceFilter').value = '1000';
+            document.getElementById('priceValue').textContent = '$1000';
+            document.getElementById('sortFilter').value = 'default';
+            applyFilters();
+        });
+
+        init();
+    </script>
+</body>
+</html>

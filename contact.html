@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">CREATIVE.</a>
+                <div class="nav-right">
+                    <ul class="nav-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="projects.html">Projects</a></li>
+                        <li><a href="contact.html" class="active">Contact</a></li>
+                    </ul>
+                    <button id="theme-toggle" aria-label="Toggle Theme">
+                        <svg class="sun" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="5"/><path d="M10 1v2M10 17v2M1 10h2M17 10h2M3 3l1.5 1.5M15.5 15.5l1.5 1.5M3 17l1.5-1.5M15.5 4.5l1.5-1.5"/></svg>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 10rem;">
+        <section class="reveal">
+            <div style="text-align: center; margin-bottom: 4rem;">
+                <h2 style="font-size: 3rem; margin-bottom: 1rem;">Let's Collaborate</h2>
+                <p style="color: var(--text-muted); font-size: 1.2rem;">Have a project in mind? I'd love to hear about it.</p>
+            </div>
+            
+            <div class="contact-card">
+                <form id="contactForm">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                        <input type="text" id="name" class="form-input" placeholder="Name" required>
+                        <input type="email" id="email" class="form-input" placeholder="Email" required>
+                    </div>
+                    <input type="text" id="subject" class="form-input" placeholder="Subject" required>
+                    <textarea id="message" class="form-input" rows="6" placeholder="Your Message" required></textarea>
+                    <button type="submit" class="btn" style="width: 100%; justify-content: center;">Send Message</button>
+                </form>
+                <div id="statusMessage" style="display:none; margin-top: 2rem; text-align: center; font-weight: 700; color: var(--primary);">
+                    Message received! I'll get back to you shortly.
+                </div>
+            </div>
+        </section>
+    </main>
+
+   
+
+    <script src="script.js"></script>
+</body>
+</html>
